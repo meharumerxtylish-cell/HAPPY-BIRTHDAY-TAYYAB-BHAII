@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday TAYYAB</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        font-family: 'Segoe UI', sans-serif;
+        height: 100vh;
+        overflow: hidden;
+        color: white;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+
+    .page {
+        display: none;
+        height: 100vh;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+    }
+
+    .page.active {
+        display: flex;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.95);
+        padding: 35px 50px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        animation: pop 1s ease-out;
+        max-width: 650px;
+        color: #333;
+    }
+
+    h1 {
+        font-size: 42px;
+        color: #ff2e63;
+    }
+
+    h2 {
+        font-size: 32px;
+        color: #333;
+    }
+
+    p {
+        font-size: 20px;
+        color: #555;
+        line-height: 1.7;
+    }
+
+    .cake {
+        font-size: 90px;
+        margin: 15px 0;
+        animation: bounce 1.5s infinite;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 28px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        background: #ff2e63;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #e91e50;
+        transform: scale(1.05);
+    }
+
+    .photo {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 6px solid #ff2e63;
+        margin-bottom: 20px;
+    }
+
+    .countdown {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 120px;
+        font-weight: bold;
+        color: white;
+        z-index: 5;
+    }
+
+    .footer-credit {
+        position: fixed;
+        bottom: 15px;
+        width: 100%;
+        text-align: center;
+        font-size: 16px;
+        color: rgba(255,255,255,0.8);
+        letter-spacing: 1px;
+        z-index: 3;
+    }
+
+    .footer-credit span {
+        color: #ff2e63;
+        font-weight: 600;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-25px); }
+    }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="countdown" id="countdown">3</div>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/26/audio_8c6b68c9f1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page" id="page1">
+    <div class="card">
+        <h1>🎉 Happy Birthday 🎉</h1>
+        <h2>TAYYAB</h2>
+        <div class="cake">🎂</div>
+        <p>
+            Aaj ka din sirf tumhare naam, TAYYAB!<br>
+            Muskurahat, khushi aur pyaar se bhara din ho 💖
+        </p>
+        <button onclick="nextPage(1)">Next ➡️</button>
+    </div>
+</div>
+
+<div class="page" id="page2">
+    <div class="card">
+        <h1>💌 Special Wishes 💌</h1>
+        <p>
+            Janamdin ki dher saari badhaiyaan, TAYYAB! 🎉<br><br>
+            ✨ Hamesha success tumhare saath rahe<br>
+            ✨ Har mushkil asaan ho jaaye<br>
+            ✨ Har din nayi khushiyan laaye<br><br>
+            Tum jaise dost milna bahut lucky hota hai 🌟
+        </p>
+        <button onclick="prevPage(2)">⬅️ Back</button>
+        <button onclick="nextPage(2)">Next ➡️</button>
+    </div>
+</div>
+
+<div class="page" id="page3">
+    <div class="card">
+        <h1>🌟 Blessings 🌟</h1>
+        <p>
+            Allah tumhe lambi umar de, TAYYAB 🙏<br>
+            Har sapna poora ho,<br>
+            Aur tum hamesha haste raho.<br><br>
+            Aane wala saal kamaal ka ho 🎊
+        </p>
+        <button onclick="prevPage(3)">⬅️ Back</button>
+        <button onclick="nextPage(3)">Next ➡️</button>
+    </div>
+</div>
+
+<div class="page" id="page4">
+    <div class="card">
+        <h1>🖼️ Special For You 🖼️</h1>
+        <img src="sahil.jpg" class="photo">
+        <p>
+            Tum sirf Czn nahi,<br>
+            balki ek bahut special insaan ho 💖<br><br>
+            Hamesha khush raho aur chamakte raho 🌟
+        </p>
+        <button onclick="prevPage(4)">⬅️ Back</button>
+    </div>
+</div>
+
+<div class="footer-credit">
+    Made with ❤️ by <span>Umar (Punjabi)</span>
+</div>
+
+<script>
+function nextPage(n){
+    document.getElementById("page"+n).classList.remove("active");
+    document.getElementById("page"+(n+1)).classList.add("active");
+}
+function prevPage(n){
+    document.getElementById("page"+n).classList.remove("active");
+    document.getElementById("page"+(n-1)).classList.add("active");
+}
+
+let count=3;
+let cd=document.getElementById("countdown");
+let timer=setInterval(()=>{
+    count--;
+    if(count>0){cd.innerText=count;}
+    else{
+        clearInterval(timer);
+        cd.style.display="none";
+        document.getElementById("page1").classList.add("active");
+    }
+},1000);
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function random(min,max){return Math.random()*(max-min)+min;}
+
+class Firework{
+    constructor(){
+        this.x=random(0,canvas.width);
+        this.y=canvas.height;
+        this.ty=random(100,canvas.height/2);
+        this.s=random(4,7);
+        this.e=false;
+        this.p=[];
+    }
+    update(){
+        if(!this.e){
+            this.y-=this.s;
+            if(this.y<=this.ty){
+                this.e=true;
+                for(let i=0;i<60;i++) this.p.push(new Particle(this.x,this.y));
+            }
+        } else this.p.forEach(x=>x.update());
+    }
+    draw(){
+        if(!this.e){ctx.fillStyle="white";ctx.fillRect(this.x,this.y,3,3);}
+        else this.p.forEach(x=>x.draw());
+    }
+}
+
+class Particle{
+    constructor(x,y){
+        this.x=x;this.y=y;
+        this.vx=random(-4,4);
+        this.vy=random(-4,4);
+        this.l=100;
+        this.c=`hsl(${random(0,360)},100%,60%)`;
+    }
+    update(){this.x+=this.vx;this.y+=this.vy;this.l--;}
+    draw(){if(this.l>0){ctx.fillStyle=this.c;ctx.fillRect(this.x,this.y,3,3);}}
+}
+
+let fw=[];
+(function animate(){
+    ctx.fillStyle="rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    if(Math.random()<0.05) fw.push(new Firework());
+    fw.forEach((f,i)=>{
+        f.update();f.draw();
+        if(f.e && f.p.every(p=>p.l<=0)) fw.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+})();
+</script>
+
+</body>
+  </html>
